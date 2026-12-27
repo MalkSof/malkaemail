@@ -1,0 +1,11 @@
+<mjml>
+    <mj-body background-color="#f3f4f6">
+        <mj-section background-color="#ffffff">
+            <mj-column>
+                <mj-text font-size="16px" line-height="1.6" color="#374151"
+                    >Escribí tu mensaje acá.</mj-text
+                >
+            </mj-column>
+        </mj-section>
+    </mj-body>
+</mjml>

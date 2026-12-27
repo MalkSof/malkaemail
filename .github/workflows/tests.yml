@@ -1,0 +1,86 @@
+name: ci
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_call:
+
+permissions:
+    contents: read
+
+jobs:
+    tests:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.4', '8.5']
+        services:
+            postgres:
+                image: postgres:18-alpine
+                env:
+                    POSTGRES_DB: malka_test
+                    POSTGRES_USER: malka
+                    POSTGRES_PASSWORD: malka
+                ports: ['5432:5432']
+                options: --health-cmd pg_isready --health-interval 5s --health-retries 12
+        env:
+            DB_HOST: 127.0.0.1
+            DB_USERNAME: malka
+            DB_PASSWORD: malka
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: pdo_pgsql, redis, pcntl, posix, intl, gd, exif
+                  tools: composer:v2
+                  coverage: none
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: '24'
+            - run: composer install --no-interaction
+            - run: npm ci
+            - run: cp .env.example .env && php artisan key:generate
+            - run: npm run build
+            - run: composer ci:check
+
+    security:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+            - name: Known vulnerabilities
+              run: |
+                  composer audit --locked
+                  npm audit --audit-level=high
+            - name: Leaked secrets
+              run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact
+
+    # Also proves that Horizon works with Valkey.
+    docker:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - name: Start from scratch
+              run: |
+                  cp .env.example .env
+                  sed -i "s|^APP_KEY=$|APP_KEY=base64:$(openssl rand -base64 32)|; s|^DB_PASSWORD=$|DB_PASSWORD=ci|" .env
+                  docker compose build
+                  docker compose run --rm app php artisan migrate --force
+                  docker compose up -d
+            - name: Check web and worker
+              run: |
+                  curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost/up
+                  curl --fail http://localhost/login > /dev/null
+                  sleep 5
+                  docker compose exec -T worker php artisan horizon:status
+            - if: failure()
+              run: docker compose logs

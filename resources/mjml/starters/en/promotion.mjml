@@ -1,0 +1,63 @@
+<mjml>
+    <mj-body background-color="#f3f4f6">
+        <mj-section padding="24px 0 8px">
+            <mj-column>
+                <mj-text
+                    font-size="20px"
+                    line-height="1.6"
+                    color="#111827"
+                    align="center"
+                    ><strong>Your brand</strong></mj-text
+                >
+            </mj-column>
+        </mj-section>
+        <mj-section background-color="#be123c" padding="40px 0">
+            <mj-column>
+                <mj-text
+                    font-size="44px"
+                    line-height="1.2"
+                    color="#ffffff"
+                    align="center"
+                    ><strong>20% off</strong></mj-text
+                >
+                <mj-text
+                    font-size="18px"
+                    line-height="1.6"
+                    color="#ffffff"
+                    align="center"
+                    >This week only, in the whole store.</mj-text
+                >
+            </mj-column>
+        </mj-section>
+        <mj-section padding="24px 0" background-color="#ffffff">
+            <mj-column>
+                <mj-text
+                    font-size="16px"
+                    line-height="1.6"
+                    color="#374151"
+                    align="center"
+                    >Hi {{ first_name | there }},<br />Use the code
+                    <strong>FRIENDS20</strong> at checkout.</mj-text
+                >
+                <mj-button
+                    href="https://example.com"
+                    background-color="#be123c"
+                    color="#ffffff"
+                    font-size="16px"
+                    font-weight="bold"
+                    border-radius="6px"
+                    inner-padding="14px 28px"
+                    >Shop now</mj-button
+                >
+                <mj-text
+                    font-size="12px"
+                    line-height="1.6"
+                    color="#6b7280"
+                    align="center"
+                    >While stocks last. Cannot be combined with other
+                    offers.</mj-text
+                >
+            </mj-column>
+        </mj-section>
+    </mj-body>
+</mjml>

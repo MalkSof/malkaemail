@@ -1,0 +1,21 @@
+name: Bug / Error
+description: Something does not work / Algo no funciona
+labels: [bug]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Do not report security issues here: see SECURITY.md. Remove real contacts, keys and domains.
+              No informes fallas de seguridad acá: mirá SECURITY.md. Quitá contactos, claves y dominios reales.
+    - type: textarea
+      id: what
+      attributes: { label: 'What happened and what did you expect? / ¿Qué pasó y qué esperabas?' }
+      validations: { required: true }
+    - type: textarea
+      id: steps
+      attributes: { label: 'Steps to reproduce / Pasos para reproducirlo' }
+      validations: { required: true }
+    - type: input
+      id: version
+      attributes: { label: 'Version / Versión' }
+      validations: { required: true }

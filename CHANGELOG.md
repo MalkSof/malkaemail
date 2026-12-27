@@ -1,0 +1,29 @@
+# Changelog
+
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
+[Semantic Versioning](https://semver.org).
+
+## [0.1.0]
+
+First version.
+
+### Added
+
+- Login, email verification, two-factor authentication and passkeys
+- Companies with owner, editor and viewer roles, and isolation between them
+- Registration modes: open, by invitation or closed
+- Activity log per company
+- Interface in Spanish and English
+- Installation with Docker Compose
+- Amazon SES and SMTP providers, with encrypted credentials
+- Sending domains with ownership, DKIM and DMARC checks
+- Contacts with lists, tags, custom fields and consent history
+- CSV import that resumes where it stopped, with a report of the skipped rows
+- Segments and contact export
+- Blocked addresses, which stay blocked after deleting or importing the contact again
+- Visual email editor with templates, images, contact data, preview and test emails
+- Campaigns that can be scheduled, paused, resumed and cancelled, and never repeat an email
+- Reports with deliveries, opens, clicks, bounces, complaints and unsubscribes
+- One-click unsubscribe (RFC 8058)
+- Administration: approve, limit and suspend companies, automatic suspension and abuse reports
+- SES tenants for each company on shared servers
