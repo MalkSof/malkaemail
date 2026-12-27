@@ -73,13 +73,15 @@ jobs:
               run: |
                   cp .env.example .env
                   sed -i "s|^APP_KEY=$|APP_KEY=base64:$(openssl rand -base64 32)|; s|^DB_PASSWORD=$|DB_PASSWORD=ci|" .env
+                  # Something on the GitHub machine already uses port 443.
+                  printf "\nHTTP_PORT=8080\nHTTPS_PORT=8443\n" >> .env
                   docker compose build
                   docker compose run --rm app php artisan migrate --force
                   docker compose up -d
             - name: Check web and worker
               run: |
-                  curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost/up
-                  curl --fail http://localhost/login > /dev/null
+                  curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8080/up
+                  curl --fail http://localhost:8080/login > /dev/null
                   sleep 5
                   docker compose exec -T worker php artisan horizon:status
             - if: failure()
