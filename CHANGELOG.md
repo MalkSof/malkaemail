@@ -11,6 +11,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versio
 - Access requests: a company asks for an account and an administrator invites it
 - Sitemap, structured data and social images. Search engines no longer index the application itself
 
+### Security
+
+- Update the email validator, which allowed SMTP commands in an address
+
 ## [0.1.0] - 2026-12-27
 
 First version.
