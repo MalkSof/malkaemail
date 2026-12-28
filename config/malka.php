@@ -9,6 +9,12 @@ return [
     'registration' => env('MALKA_REGISTRATION', 'invite'),
 
     /*
+    | Public page that presents Malka Mail, in / and /en. Without it, / goes to
+    | the login. The texts are in lang/{locale}/landing.php.
+    */
+    'landing' => (bool) env('MALKA_LANDING', false),
+
+    /*
     | Interface languages. Adding one requires a lang/{locale}.json file.
     */
     'locales' => [

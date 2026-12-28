@@ -10,6 +10,15 @@ export type CompanySummary = {
     complained: number;
 };
 
+export type AccessRequest = {
+    id: number;
+    company: string;
+    email: string;
+    message: string | null;
+    invitedAt: string | null;
+    date: string;
+};
+
 export type AbuseReport = {
     id: number;
     company: { name: string; slug: string; deleted_at: string | null } | null;

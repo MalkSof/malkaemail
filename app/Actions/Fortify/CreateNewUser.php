@@ -6,6 +6,7 @@ use App\Actions\Teams\CreateTeam;
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
 use App\Enums\RegistrationMode;
+use App\Models\AccessRequest;
 use App\Models\TeamInvitation;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -44,6 +45,8 @@ class CreateNewUser implements CreatesNewUsers
             ]);
 
             $this->createTeam->handle($user, __(":name's Team", ['name' => $user->name]), isPersonal: true);
+            // It did its job, and we do not keep data that we do not need.
+            AccessRequest::where('email', strtolower($user->email))->delete();
 
             return $user;
         });
@@ -61,7 +64,8 @@ class CreateNewUser implements CreatesNewUsers
                 ->pending()
                 ->where('code', $input['invitation'] ?? '')
                 ->whereRaw('LOWER(email) = ?', [strtolower($input['email'] ?? '')])
-                ->exists(),
+                ->exists()
+                || AccessRequest::invited($input['access'] ?? null)?->email === strtolower($input['email'] ?? ''),
         };
 
         if (! $allowed) {

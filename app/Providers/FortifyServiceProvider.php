@@ -12,6 +12,7 @@ use App\Http\Responses\RedirectAsIntended;
 use App\Http\Responses\RegisterResponse;
 use App\Http\Responses\TwoFactorLoginResponse;
 use App\Http\Responses\VerifyEmailResponse;
+use App\Models\AccessRequest;
 use App\Models\TeamInvitation;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -93,10 +94,11 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::registerView(function (Request $request) {
             $invitation = $this->teamInvitation($request);
+            $access = AccessRequest::invited($request->query('access'));
 
             $allowed = match (RegistrationMode::current()) {
                 RegistrationMode::Open => true,
-                RegistrationMode::Invite => $invitation !== null,
+                RegistrationMode::Invite => $invitation !== null || $access !== null,
                 RegistrationMode::Closed => false,
             };
 
@@ -106,6 +108,7 @@ class FortifyServiceProvider extends ServiceProvider
 
             return Inertia::render('auth/Register', [
                 'teamInvitation' => $invitation,
+                'access' => $access?->only('code', 'email'),
                 'passwordRules' => Password::defaults()->toPasswordRulesString(),
             ]);
         });

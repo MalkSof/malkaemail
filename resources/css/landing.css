@@ -1,0 +1,719 @@
+/* Public page. An airmail letter: pale blue paper, ink, and red and blue stripes. */
+:root {
+    --ink: #17213a;
+    --soft: #4b5875;
+    --paper: #fff;
+    --sky: #e9eff9;
+    --line: #cdd8ea;
+    --blue: #1f45b8;
+    --red: #cf2338;
+    --stripes: repeating-linear-gradient(
+        -45deg,
+        var(--red) 0 14px,
+        var(--paper) 14px 28px,
+        var(--blue) 28px 42px,
+        var(--paper) 42px 56px
+    );
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font:
+        400 1.0625rem/1.6 'Instrument Sans',
+        system-ui,
+        sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+h3 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+}
+
+p,
+dd {
+    color: var(--soft);
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+section {
+    scroll-margin-top: 1.5rem;
+}
+
+.wrap {
+    width: min(74rem, 100% - 2.5rem);
+    margin-inline: auto;
+}
+
+.skip {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+    padding: 0.5rem 1rem;
+    background: var(--paper);
+    transform: translateY(-200%);
+}
+
+.skip:focus {
+    transform: none;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.8rem 1.35rem;
+    border: 1.5px solid var(--blue);
+    border-radius: 0.5rem;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #17368f;
+    border-color: #17368f;
+}
+
+.button.quiet {
+    border-color: currentColor;
+    background: transparent;
+    color: var(--ink);
+}
+
+.button.quiet:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+
+/* Header and first screen */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(50rem, 100vh);
+    background: linear-gradient(var(--sky) 70%, var(--paper));
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand svg {
+    width: 2rem;
+}
+
+.top nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.top nav a {
+    padding-block: 0.6rem;
+    text-decoration: none;
+}
+
+.top nav a:hover,
+footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.top .wide {
+    display: none;
+}
+
+.top .login {
+    font-weight: 600;
+}
+
+.hero {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    padding-block: 2.5rem 5rem;
+}
+
+.lead {
+    margin-top: 1.25rem;
+    font-size: 1.1875rem;
+    max-width: 46ch;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* The email that comes out of the envelope */
+.letter {
+    position: relative;
+    width: min(100%, 31rem);
+    margin-inline: auto;
+}
+
+.sheet {
+    position: relative;
+    width: 82%;
+    margin: 0 auto -7rem;
+    padding-bottom: 8.5rem;
+    border-radius: 0.5rem;
+    background: var(--paper);
+    box-shadow:
+        0 1px 2px rgb(23 33 58 / 0.12),
+        0 18px 40px -18px rgb(23 33 58 / 0.35);
+    text-align: center;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.sheet p {
+    padding: 1.1rem 1.5rem;
+    margin-inline: auto;
+    line-height: 1.45;
+}
+
+.sheet .from {
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    text-align: left;
+}
+
+.sheet .from b {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.offer {
+    padding: 1.75rem 1rem;
+    background: var(--red);
+    color: #fff;
+    font-size: clamp(1.6rem, 1rem + 2.6vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.shop {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.35rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.envelope {
+    position: relative;
+    padding: 12px;
+    border-radius: 0.6rem;
+    background: var(--stripes);
+    box-shadow: 0 24px 48px -20px rgb(23 33 58 / 0.45);
+}
+
+.front {
+    position: relative;
+    height: 11.5rem;
+    padding: 5.6rem 0 0 1.5rem;
+    border-radius: 0.2rem;
+    background: var(--paper);
+}
+
+.front i {
+    display: block;
+    width: 38%;
+    height: 2px;
+    margin-bottom: 1.1rem;
+    background: var(--line);
+}
+
+.front i:nth-child(2) {
+    width: 46%;
+}
+
+.front i:nth-child(3) {
+    width: 28%;
+}
+
+.stamp {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.2rem;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 5.4rem;
+    border: 5px dotted var(--paper);
+    outline: 1px solid var(--line);
+    background: var(--blue);
+    color: #fff;
+}
+
+.stamp svg {
+    width: 2.6rem;
+}
+
+.postmark {
+    position: absolute;
+    top: 1.5rem;
+    right: 3.6rem;
+    z-index: 1;
+    width: 11.5rem;
+    color: var(--ink);
+    opacity: 0.72;
+    transform: rotate(-7deg);
+}
+
+.postmark text {
+    font:
+        600 13px 'Instrument Sans',
+        sans-serif;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(6rem);
+    }
+}
+
+/* What it does */
+#features,
+#options,
+.questions,
+#access {
+    padding-block: 4rem;
+}
+
+.feature {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding-top: 2.5rem;
+}
+
+.feature p {
+    margin-top: 0.75rem;
+}
+
+.feature.text {
+    gap: 0.25rem;
+}
+
+.feature img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+}
+
+.care {
+    padding-block: 4rem;
+    background: var(--ink);
+}
+
+.care h2,
+.care dt {
+    color: #fff;
+}
+
+.care dl {
+    display: grid;
+    gap: 2rem 4rem;
+    margin-top: 2.5rem;
+}
+
+.care dt {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.care dd {
+    margin-top: 0.35rem;
+    color: #bfcae0;
+}
+
+.options {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+}
+
+.options > div {
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+}
+
+.options p {
+    margin-block: 0.75rem 1.5rem;
+}
+
+.questions {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+}
+
+details {
+    border-top: 1px solid var(--line);
+}
+
+details:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: '+';
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+details[open] summary::after {
+    content: '−';
+}
+
+details p {
+    padding-bottom: 1.35rem;
+}
+
+/* Request */
+.card {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border: 12px solid;
+    border-image: var(--stripes) 12;
+    background: var(--sky);
+}
+
+.card h2 + p {
+    margin-top: 1rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+}
+
+form input,
+form textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 1.1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #7f8ca6;
+    border-radius: 0.45rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+}
+
+form [aria-invalid] {
+    margin-bottom: 0.35rem;
+    border-color: var(--red);
+}
+
+.error {
+    margin-bottom: 1.1rem;
+    color: #a81428;
+    font-size: 0.9375rem;
+}
+
+.note {
+    margin-top: 0.85rem;
+    font-size: 0.9375rem;
+}
+
+.done {
+    align-self: center;
+    color: var(--ink);
+    font-size: 1.1875rem;
+    font-weight: 600;
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    padding-block: 2rem 2.5rem;
+    color: var(--soft);
+    font-size: 0.9375rem;
+}
+
+footer span {
+    margin-right: auto;
+}
+
+footer a {
+    padding-block: 0.25rem;
+}
+
+@media (min-width: 48rem) {
+    .top .wide {
+        display: block;
+    }
+
+    .care dl,
+    .options,
+    .card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .options {
+        gap: 4rem;
+    }
+}
+
+@media (min-width: 60rem) {
+    .hero {
+        grid-template-columns: 1.1fr 1fr;
+        padding-block: 3.5rem 6rem;
+    }
+
+    .feature {
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+    }
+
+    .feature.text {
+        gap: 4rem;
+        align-items: baseline;
+    }
+
+    .feature.text p {
+        margin: 0;
+    }
+
+    #features,
+    #options,
+    .questions,
+    #access,
+    .care {
+        padding-block: 5.5rem;
+    }
+
+    .questions {
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .sheet {
+        animation: none;
+    }
+}
+
+/* Guides */
+.guides {
+    display: grid;
+    gap: 1.75rem 4rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guides a {
+    display: inline-block;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-underline-offset: 0.2em;
+}
+
+.guides p {
+    margin-top: 0.35rem;
+}
+
+@media (min-width: 48rem) {
+    section .guides {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.reading {
+    max-width: 44rem;
+    padding-block: 2.5rem 3rem;
+}
+
+.reading h1 {
+    margin-top: 1rem;
+    font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.25rem);
+    line-height: 1.08;
+}
+
+aside.reading {
+    border-top: 1px solid var(--line);
+}
+
+.prose {
+    margin-top: 2rem;
+    font-size: 1.125rem;
+}
+
+.prose p,
+.prose li,
+.prose td {
+    color: #323e5a;
+}
+
+.prose > * + * {
+    margin-top: 1.15rem;
+}
+
+.prose > h2 {
+    margin-top: 2.75rem;
+    font-size: 1.625rem;
+}
+
+.prose ul,
+.prose ol {
+    margin-bottom: 0;
+    padding-left: 1.6rem;
+}
+
+.prose li + li {
+    margin-top: 0.45rem;
+}
+
+.prose strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.prose a {
+    color: var(--blue);
+    text-underline-offset: 0.2em;
+}
+
+.prose blockquote {
+    margin-inline: 0;
+    padding: 1.1rem 1.35rem;
+    border-radius: 0.5rem;
+    background: var(--sky);
+}
+
+.prose pre,
+.prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.prose pre {
+    padding: 1.1rem 1.35rem;
+    border-radius: 0.5rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.prose table {
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.prose th,
+.prose td {
+    padding: 0.65rem 1.25rem 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}

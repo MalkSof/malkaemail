@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AbuseReportController;
+use App\Http\Controllers\AccessRequestController;
 use App\Http\Controllers\Admin\AbuseReportsController;
+use App\Http\Controllers\Admin\AccessRequestsController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Campaigns\CampaignActionController;
 use App\Http\Controllers\Campaigns\CampaignController;
@@ -17,6 +19,8 @@ use App\Http\Controllers\Content\EmailPreviewController;
 use App\Http\Controllers\Content\MediaController;
 use App\Http\Controllers\Content\TemplateController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuideController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Teams\TeamInvitationController;
 use App\Http\Controllers\Tracking\SesWebhookController;
@@ -25,7 +29,15 @@ use App\Http\Middleware\EnsureAdministrator;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login')->name('home');
+Route::get('/', [LandingController::class, 'show'])->defaults('locale', 'es')->name('home');
+Route::get('en', [LandingController::class, 'show'])->defaults('locale', 'en')->name('home.en');
+Route::get('guias', [GuideController::class, 'index'])->name('guides.index');
+Route::get('guias/{guide}', [GuideController::class, 'show'])->whereIn('guide', array_keys(config()->array('guides')))->name('guides.show');
+Route::post('access', [AccessRequestController::class, 'store'])->middleware('throttle:5,10,access-store')->name('access.store');
+Route::withoutMiddleware('web')->group(function () {
+    Route::get('robots.txt', [LandingController::class, 'robots'])->name('robots');
+    Route::get('sitemap.xml', [LandingController::class, 'sitemap'])->name('sitemap');
+});
 
 Route::patch('locale', LocaleController::class)->middleware('throttle:30,1,locale-update')->name('locale.update');
 
@@ -50,6 +62,9 @@ Route::prefix('admin')->name('admin.')
         Route::put('companies/{company}', [CompanyController::class, 'update'])->name('companies.update');
         Route::get('reports', [AbuseReportsController::class, 'index'])->name('reports.index');
         Route::put('reports/{report}', [AbuseReportsController::class, 'update'])->name('reports.update');
+        Route::get('requests', [AccessRequestsController::class, 'index'])->name('requests.index');
+        Route::put('requests/{accessRequest}', [AccessRequestsController::class, 'update'])->name('requests.update');
+        Route::delete('requests/{accessRequest}', [AccessRequestsController::class, 'destroy'])->name('requests.destroy');
     });
 
 Route::prefix('{current_team}')

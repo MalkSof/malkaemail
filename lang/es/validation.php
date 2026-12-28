@@ -162,6 +162,8 @@ return [
     'attributes' => [
         'name' => 'el nombre',
         'email' => 'el correo',
+        'company' => 'el nombre de la tienda',
+        'message' => 'el mensaje',
         'password' => 'la contraseña',
         'current_password' => 'la contraseña actual',
         'role' => 'el rol',

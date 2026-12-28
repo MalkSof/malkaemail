@@ -110,3 +110,12 @@ Estado: etapas 0 a 3 aprobadas. Las etapas 4 a 8 se hicieron de corrido, con aut
 | 68  | Con proveedores propios, siempre queda un worker libre              | Un servidor SMTP lento no puede frenar a las demás empresas                                   |
 | 69  | SES puede estar en otra cuenta de AWS (`SES_ROLE_ARN`)              | Un problema de reputación no afecta al resto, y no hay claves guardadas                       |
 | 70  | La imagen se publica solo si pasan los tests                        | Una etiqueta sobre un commit roto no debe llegar a nadie                                      |
+
+## Página pública
+
+| #   | Decisión                                                   | Motivo                                                                                |
+| --- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 71  | La página pública es Blade y se activa con `MALKA_LANDING` | Los buscadores leen el texto sin ejecutar código, y quien se autoaloja no la necesita |
+| 72  | Cada dirección tiene un idioma fijo                        | Los buscadores necesitan una dirección por idioma                                     |
+| 73  | Las guías son archivos Markdown, solo en español           | Es lo que busca el público, y no hace falta un administrador de contenidos            |
+| 74  | Un pedido de acceso aceptado permite registrarse           | Con registro por invitación no había manera de sumar una empresa nueva                |

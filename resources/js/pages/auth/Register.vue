@@ -16,6 +16,7 @@ import type { TeamInvitationContext } from '@/types';
 defineProps<{
     passwordRules: string;
     teamInvitation?: TeamInvitationContext | null;
+    access?: { code: string; email: string } | null;
 }>();
 
 defineOptions({
@@ -47,6 +48,7 @@ defineOptions({
             name="invitation"
             :value="teamInvitation.code"
         />
+        <input v-if="access" type="hidden" name="access" :value="access.code" />
         <div class="grid gap-6">
             <div class="grid gap-2">
                 <Label for="name">{{ t('Name') }}</Label>
@@ -72,6 +74,7 @@ defineOptions({
                     :tabindex="2"
                     autocomplete="email"
                     name="email"
+                    :default-value="access?.email"
                     placeholder="email@example.com"
                 />
                 <InputError :message="errors.email" />

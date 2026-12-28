@@ -10,12 +10,14 @@ import { fieldClass, formatNumber, formatPercent } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { index, show } from '@/routes/admin/companies';
 import { index as reports } from '@/routes/admin/reports';
+import { index as requests } from '@/routes/admin/requests';
 import type { CompanySummary, Paginated } from '@/types';
 
 const props = defineProps<{
     companies: Paginated<CompanySummary>;
     filters: { search: string; status: CompanySummary['status'] | null };
     openReports: number;
+    openRequests: number;
 }>();
 
 defineOptions({
@@ -48,11 +50,22 @@ const filter = () =>
                 :title="t('Companies')"
                 :description="t('Numbers of the last 30 days.')"
             />
-            <Button variant="outline" as-child>
-                <Link :href="reports()">
-                    {{ t('Abuse reports') }} ({{ formatNumber(openReports) }})
-                </Link>
-            </Button>
+            <div class="flex flex-wrap gap-2">
+                <Button variant="outline" as-child>
+                    <Link :href="requests()">
+                        {{ t('Access requests') }} ({{
+                            formatNumber(openRequests)
+                        }})
+                    </Link>
+                </Button>
+                <Button variant="outline" as-child>
+                    <Link :href="reports()">
+                        {{ t('Abuse reports') }} ({{
+                            formatNumber(openReports)
+                        }})
+                    </Link>
+                </Button>
+            </div>
         </div>
 
         <form class="flex flex-wrap gap-2" @submit.prevent="filter">

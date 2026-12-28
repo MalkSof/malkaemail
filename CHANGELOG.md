@@ -3,6 +3,14 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [0.2.0] - 2026-12-28
+
+### Added
+
+- Optional public page in Spanish and English, with guides in Spanish (`MALKA_LANDING`)
+- Access requests: a company asks for an account and an administrator invites it
+- Sitemap, structured data and social images. Search engines no longer index the application itself
+
 ## [0.1.0] - 2026-12-27
 
 First version.

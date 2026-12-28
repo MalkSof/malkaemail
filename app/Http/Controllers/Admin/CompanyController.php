@@ -11,6 +11,7 @@ use App\Enums\TeamRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateCompanyRequest;
 use App\Models\AbuseReport;
+use App\Models\AccessRequest;
 use App\Models\Campaign;
 use App\Models\Contact;
 use App\Models\SendingDomain;
@@ -51,6 +52,7 @@ class CompanyController extends Controller
             'companies' => $companies->through(fn (Team $team) => $this->summary($team, $numbers[$team->id])),
             'filters' => ['search' => $search, 'status' => $status?->value],
             'openReports' => AbuseReport::whereNull('resolved_at')->count(),
+            'openRequests' => AccessRequest::whereNull('invited_at')->count(),
         ]);
     }
 

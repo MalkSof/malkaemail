@@ -17,6 +17,7 @@ asuntos de cada empresa, nunca sus contactos. Las colas se ven en `/horizon`.
 | Variable                                    | Qué hace                                                                  |
 | ------------------------------------------- | ------------------------------------------------------------------------- |
 | `MALKA_REGISTRATION`                        | `open`, `invite` o `closed`                                               |
+| `MALKA_LANDING`                             | Página pública de presentación en `/`, `/en` y `/guias`                   |
 | `MALKA_REQUIRE_APPROVAL`                    | Cada empresa nueva espera tu aprobación para enviar                       |
 | `MALKA_DAILY_LIMIT`                         | Correos por día de cada empresa. En el panel se puede cambiar una por una |
 | `MALKA_AUTO_SUSPEND`                        | Suspende sola a la empresa que pasa los límites de abajo. Si no, avisa    |
@@ -27,6 +28,15 @@ asuntos de cada empresa, nunca sus contactos. Las colas se ven en `/horizon`.
 
 Hacen falta además tres quejas como mínimo para suspender por quejas. Al volver a aprobar una empresa, la
 cuenta empieza de nuevo. Los dueños reciben un correo con el motivo de cada suspensión.
+
+## Página pública y pedidos de acceso
+
+Con `MALKA_LANDING=true` y registro `invite`, la página tiene un formulario para pedir acceso. Los pedidos
+llegan por correo a los administradores y se ven en **Administración → Pedidos de acceso**. "Invitar" manda
+un enlace que sirve 30 días y solo con esa dirección. Al crear la cuenta, el pedido se borra.
+
+Los textos están en `lang/{es,en}/landing.php`. Para sumar una guía, agregala en `config/guides.php` y
+escribila en `resources/guides/{dirección}.md`.
 
 ## Denuncias
 

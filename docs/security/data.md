@@ -8,6 +8,7 @@
 | Credentials of SES and SMTP              | Sensitive      | Encrypted with `APP_KEY`. Never sent to the browser                           |
 | Passwords and two-factor secrets         | Sensitive      | bcrypt and encryption, by Laravel Fortify                                     |
 | Abuse reports                            | Confidential   | Only administrators of the server                                             |
+| Access requests                          | Confidential   | Only administrators of the server. Deleted when the account is created        |
 | Activity log                             | Internal       | Only added from the application. Without passwords or credentials             |
 | Images of emails                         | Public         | Random names. Location and other hidden data are removed from JPG and PNG     |
 

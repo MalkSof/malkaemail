@@ -13,7 +13,7 @@ class AdminAlert extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    /** @param 'pending'|'suspended'|'abuse' $reason */
+    /** @param 'pending'|'suspended'|'abuse'|'access' $reason */
     public function __construct(public string $reason, public ?Team $team = null)
     {
         $this->afterCommit();
@@ -34,14 +34,18 @@ class AdminAlert extends Notification implements ShouldQueue
                 'pending' => __(':company is waiting for approval', ['company' => $company]),
                 'suspended' => __(':company was suspended automatically', ['company' => $company]),
                 'abuse' => __('New abuse report: :company', ['company' => $company]),
+                'access' => __('A company asked for access'),
             })
             ->line(match ($this->reason) {
                 'pending' => __('Review the company and decide if it can send.'),
                 'suspended' => __('Too many of its emails bounced or were marked as spam.'),
                 'abuse' => __('Somebody reported an email sent from your server.'),
+                'access' => __('Read the request and decide if you invite it.'),
             })
-            ->action(__('Open'), $this->reason === 'abuse' || $this->team === null
-                ? route('admin.reports.index')
-                : route('admin.companies.show', $this->team));
+            ->action(__('Open'), match (true) {
+                $this->reason === 'access' => route('admin.requests.index'),
+                $this->reason === 'abuse' || $this->team === null => route('admin.reports.index'),
+                default => route('admin.companies.show', $this->team),
+            });
     }
 }
