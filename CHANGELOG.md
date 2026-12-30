@@ -3,6 +3,12 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [0.3.2] - 2026-12-30
+
+### Security
+
+- Update the build tools, which had known vulnerabilities. 0.3.0 and 0.3.1 have no image because of them
+
 ## [0.3.1] - 2026-12-30
 
 ### Changed

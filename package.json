@@ -42,8 +42,8 @@
         "mjml-core": "^5.4.1",
         "mjml-preset-core": "^5.4.1",
         "typescript": "^5.2.2",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-        "vite-plus": "1.8.0",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+        "vite-plus": "1.12.0",
         "vue-tsc": "^3.3.13"
     },
     "optionalDependencies": {
@@ -61,6 +61,6 @@
         "glob": "^14.0.6",
         "minimatch": "^11.0.8",
         "parse5": "^8.1.1",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
     }
 }
