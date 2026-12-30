@@ -3,6 +3,19 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [0.3.0] - 2026-12-30
+
+### Added
+
+- Monthly prices in the public page, next to those of Mailchimp
+- Campaigns are built in four steps, with a review of what is missing and the inbox preview
+- Pictures of the templates and of the designs ready to use
+
+### Changed
+
+- New look of the application, which also works better on phones
+- Reports show how many people reached each step
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
