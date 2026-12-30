@@ -1,5 +1,6 @@
 <?php
 
+use App\Email\Starters;
 use App\Http\Controllers\AbuseReportController;
 use App\Http\Controllers\AccessRequestController;
 use App\Http\Controllers\Admin\AbuseReportsController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Contacts\GroupController;
 use App\Http\Controllers\Contacts\ImportController;
 use App\Http\Controllers\Contacts\SegmentController;
 use App\Http\Controllers\Contacts\SuppressionController;
+use App\Http\Controllers\Content\DesignController;
 use App\Http\Controllers\Content\EmailPreviewController;
 use App\Http\Controllers\Content\MediaController;
 use App\Http\Controllers\Content\TemplateController;
@@ -97,6 +99,7 @@ Route::prefix('{current_team}')
             Route::delete('{template}', [TemplateController::class, 'destroy'])->name('destroy');
         });
 
+        Route::get('designs/{design}', [DesignController::class, 'show'])->whereIn('design', [...Starters::NAMES, '[0-9]{1,18}'])->middleware('throttle:120,1,designs-show')->name('designs.show');
         Route::post('email/preview', [EmailPreviewController::class, 'show'])->middleware('throttle:60,1,email-preview')->name('email.preview');
         Route::post('email/test', [EmailPreviewController::class, 'send'])->middleware('throttle:5,1,email-test')->name('email.test');
 

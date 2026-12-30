@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { fieldClass, formatNumber } from '@/lib/format';
 import { t } from '@/lib/i18n';
+import { index as campaigns } from '@/routes/campaigns';
 import { index as contacts } from '@/routes/contacts';
 import {
     cancel,
@@ -131,15 +132,19 @@ const results = computed(() => [
             @submit.prevent="form.submit(start(target))"
         >
             <section class="space-y-3">
-                <h2 class="font-medium">{{ t('What each column is') }}</h2>
-                <div class="overflow-x-auto rounded-lg border">
+                <h2 class="text-lg font-semibold">
+                    {{ t('What each column is') }}
+                </h2>
+                <div class="overflow-x-auto rounded-xl border bg-card">
                     <table class="w-full text-sm">
                         <thead class="border-b text-left text-muted-foreground">
                             <tr>
                                 <th class="p-3 font-medium">
                                     {{ t('Column') }}
                                 </th>
-                                <th class="p-3 font-medium">
+                                <th
+                                    class="hidden p-3 font-medium sm:table-cell"
+                                >
                                     {{ t('Example') }}
                                 </th>
                                 <th class="p-3 font-medium">
@@ -152,9 +157,11 @@ const results = computed(() => [
                                 v-for="(column, position) in file.columns"
                                 :key="position"
                             >
-                                <td class="p-3 font-medium">{{ column }}</td>
+                                <td class="p-3 font-medium break-words">
+                                    {{ column }}
+                                </td>
                                 <td
-                                    class="max-w-60 truncate p-3 text-muted-foreground"
+                                    class="hidden max-w-60 truncate p-3 text-muted-foreground sm:table-cell"
                                 >
                                     {{
                                         file.sample
@@ -202,7 +209,10 @@ const results = computed(() => [
                 <InputError :message="form.errors.mapping" />
             </section>
 
-            <section class="max-w-xl space-y-4">
+            <section class="max-w-2xl space-y-5 rounded-xl border bg-card p-5">
+                <h2 class="text-lg font-semibold">
+                    {{ t('Where they go and their permission') }}
+                </h2>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div
                         v-for="group in [
@@ -298,8 +308,12 @@ const results = computed(() => [
                 </label>
                 <InputError :message="form.errors.consent" />
 
-                <Button type="submit" :disabled="form.processing">
-                    {{ t('Import') }}
+                <Button type="submit" size="lg" :disabled="form.processing">
+                    {{
+                        t('Import :count rows', {
+                            count: formatNumber(file.total),
+                        })
+                    }}
                 </Button>
             </section>
         </form>
@@ -338,11 +352,23 @@ const results = computed(() => [
                 </AlertDescription>
             </Alert>
 
+            <Button
+                v-if="file.status === 'completed'"
+                class="self-start"
+                as-child
+            >
+                <Link
+                    :href="campaigns(currentTeam.slug, { query: { new: 1 } })"
+                >
+                    {{ t('Write to them') }}
+                </Link>
+            </Button>
+
             <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <div
                     v-for="result in results"
                     :key="result.label"
-                    class="rounded-lg border p-4"
+                    class="rounded-xl border bg-card p-4"
                 >
                     <dt class="text-sm text-muted-foreground">
                         {{ result.label }}
@@ -355,7 +381,9 @@ const results = computed(() => [
 
             <section v-if="errors_sample.length > 0" class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="font-medium">{{ t('Skipped rows') }}</h2>
+                    <h2 class="text-lg font-semibold">
+                        {{ t('Skipped rows') }}
+                    </h2>
                     <Button variant="outline" size="sm" as-child>
                         <a :href="errorsFile(target).url">
                             {{ t('Download all') }}
@@ -369,7 +397,7 @@ const results = computed(() => [
                         )
                     }}
                 </p>
-                <ul class="divide-y rounded-lg border text-sm">
+                <ul class="divide-y rounded-xl border bg-card text-sm">
                     <li
                         v-for="error in errors_sample"
                         :key="error.row"

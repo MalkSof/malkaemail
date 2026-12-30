@@ -15,6 +15,22 @@ return [
     'landing' => (bool) env('MALKA_LANDING', false),
 
     /*
+    | Monthly prices of that page, in US dollars. "mailchimp" is the regular
+    | price of its Essentials plan for the same contacts and emails, taken from
+    | https://mailchimp.com/pricing/marketing/ on the date below.
+    */
+    'prices_checked_at' => '2026-12-30',
+    'prices' => [
+        ['contacts' => 100, 'emails' => 300, 'price' => 0, 'mailchimp' => 0],
+        ['contacts' => 500, 'emails' => 5_000, 'price' => 6, 'mailchimp' => 13],
+        ['contacts' => 1_500, 'emails' => 15_000, 'price' => 12, 'mailchimp' => 26.5],
+        ['contacts' => 2_500, 'emails' => 25_000, 'price' => 20, 'mailchimp' => 45],
+        ['contacts' => 5_000, 'emails' => 50_000, 'price' => 35, 'mailchimp' => 75],
+        ['contacts' => 10_000, 'emails' => 100_000, 'price' => 50, 'mailchimp' => 110],
+        ['contacts' => 20_000, 'emails' => 200_000, 'price' => 100, 'mailchimp' => 230],
+    ],
+
+    /*
     | Interface languages. Adding one requires a lang/{locale}.json file.
     */
     'locales' => [

@@ -1,21 +1,18 @@
 <script setup lang="ts">
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
-import CampaignStatusBadge from '@/components/CampaignStatusBadge.vue';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { Send } from '@lucide/vue';
+import { computed } from 'vue';
+import CampaignList from '@/components/CampaignList.vue';
+import DesignPicker from '@/components/DesignPicker.vue';
+import EmptyState from '@/components/EmptyState.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import PageLinks from '@/components/PageLinks.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-    fieldClass,
-    formatDateTime,
-    formatNumber,
-    formatPercent,
-} from '@/lib/format';
 import { t } from '@/lib/i18n';
-import { index, show, store } from '@/routes/campaigns';
+import { index, store } from '@/routes/campaigns';
 import type {
     CampaignCounts,
     CampaignSummary,
@@ -28,7 +25,7 @@ type Props = {
     currentTeam: Team;
     campaigns: Paginated<CampaignSummary & { counts: CampaignCounts }>;
     templates: Option[];
-    starters: { name: string; label: string }[];
+    starters: { name: string; label: string; description: string }[];
     canManage: boolean;
 };
 
@@ -42,148 +39,118 @@ defineOptions({
     }),
 });
 
-const creating = ref(props.canManage && props.campaigns.data.length === 0);
+const page = usePage();
+// In the address, so the menu can open it and the back button closes it.
+const creating = computed(
+    () =>
+        props.canManage &&
+        new URLSearchParams(page.url.split('?')[1]).has('new'),
+);
 const form = useForm({ name: '', design: 'newsletter' });
 
-const when = (campaign: CampaignSummary) => {
-    if (campaign.status === 'scheduled' && campaign.scheduledAt) {
-        return t('It leaves on :date', {
-            date: formatDateTime(campaign.scheduledAt),
-        });
-    }
-
-    return campaign.startedAt
-        ? t('Sent on :date', { date: formatDateTime(campaign.startedAt) })
-        : t('Changed on :date', { date: formatDateTime(campaign.updatedAt) });
-};
+const designs = computed(() => [
+    ...(props.templates.length
+        ? [
+              {
+                  label: t('Your templates'),
+                  designs: props.templates.map(({ id, name }) => ({
+                      value: String(id),
+                      label: name,
+                  })),
+              },
+          ]
+        : []),
+    {
+        label: t('Ready to use'),
+        designs: props.starters.map(({ name, ...starter }) => ({
+            value: name,
+            ...starter,
+        })),
+    },
+]);
+const newCampaign = index(props.currentTeam.slug, { query: { new: 1 } });
 </script>
 
 <template>
-    <Head :title="t('Campaigns')" />
+    <Head :title="creating ? t('New campaign') : t('Campaigns')" />
 
-    <div class="w-full max-w-5xl space-y-6 p-4">
+    <form
+        v-if="creating"
+        class="mx-auto flex w-full max-w-5xl flex-1 flex-col"
+        @submit.prevent="form.submit(store(currentTeam.slug))"
+    >
+        <div class="flex-1 space-y-6 px-4 py-6 md:px-8">
+            <Heading
+                :title="t('New campaign')"
+                :description="
+                    t('Give it a name and choose where to start from.')
+                "
+            />
+            <div class="grid max-w-xl gap-2">
+                <Label for="name">{{ t('Name') }}</Label>
+                <Input
+                    id="name"
+                    v-model="form.name"
+                    v-focus
+                    maxlength="100"
+                    class="h-11"
+                    :placeholder="t('For example: May offers')"
+                    required
+                />
+                <p class="text-sm text-muted-foreground">
+                    {{ t('Only you see it.') }}
+                </p>
+                <InputError :message="form.errors.name" />
+            </div>
+            <DesignPicker
+                v-model="form.design"
+                name="design"
+                :groups="designs"
+            />
+            <InputError :message="form.errors.design" />
+        </div>
+        <div
+            class="sticky bottom-0 z-10 flex justify-end gap-2 border-t bg-background px-4 py-3 md:px-8"
+        >
+            <Button variant="ghost" as-child>
+                <Link :href="index(currentTeam.slug)">{{ t('Cancel') }}</Link>
+            </Button>
+            <Button
+                type="submit"
+                data-test="create-campaign"
+                :disabled="form.processing"
+            >
+                {{ t('Create campaign') }}
+            </Button>
+        </div>
+    </form>
+
+    <div v-else class="mx-auto w-full max-w-5xl space-y-6 px-4 py-6 md:px-8">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <Heading
                 :title="t('Campaigns')"
                 :description="t('Write once and reach all your contacts.')"
             />
-            <Button v-if="canManage && !creating" @click="creating = true">
-                {{ t('New campaign') }}
+            <Button v-if="canManage && campaigns.data.length" as-child>
+                <Link :href="newCampaign">{{ t('New campaign') }}</Link>
             </Button>
         </div>
 
-        <form
-            v-if="creating"
-            class="grid max-w-xl gap-4 rounded-lg border p-4"
-            @submit.prevent="form.submit(store(currentTeam.slug))"
-        >
-            <div class="grid gap-2">
-                <Label for="name">{{ t('Name') }}</Label>
-                <Input
-                    id="name"
-                    v-model="form.name"
-                    maxlength="100"
-                    :placeholder="t('Only you see it. For example: May offers')"
-                    required
-                />
-                <InputError :message="form.errors.name" />
-            </div>
-            <div class="grid gap-2">
-                <Label for="design">{{ t('Design') }}</Label>
-                <select id="design" v-model="form.design" :class="fieldClass">
-                    <optgroup v-if="templates.length" :label="t('Templates')">
-                        <option
-                            v-for="template in templates"
-                            :key="template.id"
-                            :value="String(template.id)"
-                        >
-                            {{ template.name }}
-                        </option>
-                    </optgroup>
-                    <optgroup :label="t('Ready to use')">
-                        <option
-                            v-for="starter in starters"
-                            :key="starter.name"
-                            :value="starter.name"
-                        >
-                            {{ starter.label }}
-                        </option>
-                    </optgroup>
-                </select>
-                <InputError :message="form.errors.design" />
-            </div>
-            <div>
-                <Button
-                    type="submit"
-                    data-test="create-campaign"
-                    :disabled="form.processing"
-                >
-                    {{ t('Create campaign') }}
-                </Button>
-            </div>
-        </form>
-
-        <p
+        <EmptyState
             v-if="campaigns.data.length === 0"
-            class="text-sm text-muted-foreground"
+            :icon="Send"
+            :title="t('Send your first campaign')"
+            :description="t('Choose a design, change the texts and send.')"
         >
-            {{ t('No campaigns yet.') }}
-        </p>
-        <ul v-else class="divide-y rounded-lg border text-sm">
-            <li v-for="campaign in campaigns.data" :key="campaign.id">
-                <Link
-                    :href="show([currentTeam.slug, campaign.id])"
-                    class="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-muted/50"
-                >
-                    <span class="min-w-0">
-                        <span class="flex flex-wrap items-center gap-2">
-                            <span class="font-medium break-words">
-                                {{ campaign.name }}
-                            </span>
-                            <CampaignStatusBadge :campaign="campaign" />
-                        </span>
-                        <span class="text-muted-foreground">
-                            {{ when(campaign) }}
-                        </span>
-                    </span>
-                    <span
-                        v-if="campaign.startedAt"
-                        class="flex gap-6 text-right tabular-nums"
-                    >
-                        <span
-                            v-for="item in [
-                                {
-                                    label: t('Sent emails'),
-                                    value: formatNumber(campaign.counts.sent),
-                                },
-                                {
-                                    label: t('Opened'),
-                                    value: formatPercent(
-                                        campaign.counts.opened,
-                                        campaign.counts.sent,
-                                    ),
-                                },
-                                {
-                                    label: t('Clicked'),
-                                    value: formatPercent(
-                                        campaign.counts.clicked,
-                                        campaign.counts.sent,
-                                    ),
-                                },
-                            ]"
-                            :key="item.label"
-                        >
-                            <span class="block font-medium">
-                                {{ item.value }}
-                            </span>
-                            <span class="text-xs text-muted-foreground">
-                                {{ item.label }}
-                            </span>
-                        </span>
-                    </span>
-                </Link>
-            </li>
-        </ul>
+            <Button v-if="canManage" as-child>
+                <Link :href="newCampaign">{{ t('New campaign') }}</Link>
+            </Button>
+        </EmptyState>
+        <CampaignList
+            v-else
+            :campaigns="campaigns.data"
+            :team-slug="currentTeam.slug"
+        />
         <PageLinks
             :previous-page-url="campaigns.prev_page_url"
             :next-page-url="campaigns.next_page_url"

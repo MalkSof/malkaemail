@@ -42,7 +42,9 @@ const tabs = computed(() => {
 <template>
     <Head :title="title" />
 
-    <div class="flex w-full max-w-5xl flex-1 flex-col gap-6 p-4">
+    <div
+        class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-4 md:px-8"
+    >
         <nav
             class="flex gap-1 overflow-x-auto overflow-y-hidden border-b"
             :aria-label="t('Contacts')"
@@ -55,7 +57,7 @@ const tabs = computed(() => {
                 class="border-b-2 px-3 py-2 text-sm whitespace-nowrap"
                 :class="
                     tab.active
-                        ? 'border-primary font-medium'
+                        ? 'border-primary font-semibold text-primary'
                         : 'border-transparent text-muted-foreground hover:text-foreground'
                 "
             >
@@ -65,8 +67,10 @@ const tabs = computed(() => {
 
         <header class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0">
-                <h1 class="text-xl font-semibold break-words">{{ title }}</h1>
-                <p v-if="description" class="text-sm text-muted-foreground">
+                <h1 class="text-2xl font-semibold tracking-tight break-words">
+                    {{ title }}
+                </h1>
+                <p v-if="description" class="text-muted-foreground">
                     {{ description }}
                 </p>
             </div>

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import ConfirmButton from '@/components/ConfirmButton.vue';
+import DesignPicker from '@/components/DesignPicker.vue';
+import DesignThumbnail from '@/components/DesignThumbnail.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
@@ -31,54 +33,92 @@ defineOptions({
 });
 
 const form = useForm({ name: '', starter: 'newsletter' });
+const bases = [
+    {
+        label: t('New template: choose a base'),
+        designs: props.starters.map(({ name, ...starter }) => ({
+            value: name,
+            ...starter,
+        })),
+    },
+];
 const create = () => form.submit(store(props.currentTeam.slug));
 </script>
 
 <template>
     <Head :title="t('Templates')" />
 
-    <div class="space-y-10 p-4">
+    <div class="mx-auto w-full max-w-5xl space-y-10 px-4 py-6 md:px-8">
         <Heading
             :title="t('Templates')"
             :description="t('Designs to reuse in your campaigns.')"
         />
 
+        <ul
+            v-if="templates.length"
+            class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
+            <li
+                v-for="template in templates"
+                :key="template.id"
+                class="flex flex-col overflow-hidden rounded-xl border bg-card text-sm"
+            >
+                <DesignThumbnail :key="template.date" :design="template.id" />
+                <div class="flex flex-1 flex-col gap-3 border-t p-4">
+                    <div class="flex-1">
+                        <h2 class="font-semibold break-words">
+                            {{ template.name }}
+                        </h2>
+                        <p class="text-muted-foreground">
+                            {{ formatDate(template.date) }}
+                        </p>
+                    </div>
+                    <div v-if="canManage" class="-mb-1 flex flex-wrap gap-1">
+                        <Button variant="secondary" size="sm" as-child>
+                            <Link :href="edit([currentTeam.slug, template.id])">
+                                {{ t('Edit') }}
+                            </Link>
+                        </Button>
+                        <Button variant="ghost" size="sm" as-child>
+                            <Link
+                                as="button"
+                                :href="
+                                    duplicate([currentTeam.slug, template.id])
+                                "
+                            >
+                                {{ t('Duplicate') }}
+                            </Link>
+                        </Button>
+                        <ConfirmButton
+                            size="sm"
+                            :label="t('Delete')"
+                            :title="t('Delete :name?', { name: template.name })"
+                            :description="t('Your campaigns are not affected.')"
+                            :action="destroy([currentTeam.slug, template.id])"
+                        />
+                    </div>
+                </div>
+            </li>
+        </ul>
+
         <form
             v-if="canManage"
-            class="max-w-4xl space-y-4"
+            class="space-y-5 rounded-xl border bg-muted/50 p-5"
             @submit.prevent="create"
         >
-            <fieldset class="space-y-2">
-                <legend class="text-sm font-medium">
-                    {{ t('New template: choose a base') }}
-                </legend>
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <label
-                        v-for="starter in starters"
-                        :key="starter.name"
-                        class="cursor-pointer rounded-lg border p-3 text-sm has-checked:border-foreground has-checked:bg-muted has-focus-visible:ring-2"
-                    >
-                        <input
-                            v-model="form.starter"
-                            type="radio"
-                            name="starter"
-                            class="sr-only"
-                            :value="starter.name"
-                        />
-                        <span class="font-medium">{{ starter.label }}</span>
-                        <span class="block text-muted-foreground">
-                            {{ starter.description }}
-                        </span>
-                    </label>
-                </div>
-            </fieldset>
+            <DesignPicker
+                v-model="form.starter"
+                name="starter"
+                :groups="bases"
+            />
             <div class="flex flex-wrap items-end gap-2">
-                <div class="grid flex-1 gap-2">
+                <div class="grid min-w-48 flex-1 gap-2">
                     <Label for="name">{{ t('Name') }}</Label>
                     <Input
                         id="name"
                         v-model="form.name"
                         maxlength="100"
+                        class="bg-card"
                         :placeholder="t('For example: monthly newsletter')"
                         required
                     />
@@ -94,45 +134,12 @@ const create = () => form.submit(store(props.currentTeam.slug));
             <InputError :message="form.errors.name ?? form.errors.starter" />
         </form>
 
-        <p v-if="templates.length === 0" class="text-sm text-muted-foreground">
+        <p
+            v-if="!canManage && templates.length === 0"
+            class="text-sm text-muted-foreground"
+        >
             {{ t('No templates yet.') }}
         </p>
-        <ul v-else class="max-w-4xl divide-y rounded-lg border text-sm">
-            <li
-                v-for="template in templates"
-                :key="template.id"
-                class="flex flex-wrap items-center justify-between gap-2 p-3"
-            >
-                <div>
-                    <p class="font-medium">{{ template.name }}</p>
-                    <p class="text-muted-foreground">
-                        {{ formatDate(template.date) }}
-                    </p>
-                </div>
-                <div v-if="canManage" class="flex">
-                    <Button variant="ghost" size="sm" as-child>
-                        <Link :href="edit([currentTeam.slug, template.id])">
-                            {{ t('Edit') }}
-                        </Link>
-                    </Button>
-                    <Button variant="ghost" size="sm" as-child>
-                        <Link
-                            as="button"
-                            :href="duplicate([currentTeam.slug, template.id])"
-                        >
-                            {{ t('Duplicate') }}
-                        </Link>
-                    </Button>
-                    <ConfirmButton
-                        size="sm"
-                        :label="t('Delete')"
-                        :title="t('Delete :name?', { name: template.name })"
-                        :description="t('Your campaigns are not affected.')"
-                        :action="destroy([currentTeam.slug, template.id])"
-                    />
-                </div>
-            </li>
-        </ul>
 
         <section v-if="images.length" class="space-y-3">
             <Heading

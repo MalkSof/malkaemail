@@ -35,8 +35,9 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
 </script>
 
 <template>
-    <div class="px-4 py-6">
+    <div class="mx-auto w-full max-w-5xl px-4 py-6 md:px-8">
         <Heading
+            class="mb-8"
             :title="t('Settings')"
             :description="t('Manage your profile and account settings')"
         />
@@ -44,7 +45,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
         <div class="flex flex-col lg:flex-row lg:space-x-12">
             <aside class="w-full max-w-xl lg:w-48">
                 <nav
-                    class="flex flex-col space-y-1 space-x-0"
+                    class="flex gap-1 overflow-x-auto lg:flex-col"
                     :aria-label="t('Settings')"
                 >
                     <Button
@@ -52,8 +53,11 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
                         :key="toUrl(item.href)"
                         variant="ghost"
                         :class="[
-                            'w-full justify-start',
-                            { 'bg-muted': isCurrentOrParentUrl(item.href) },
+                            'justify-start lg:w-full',
+                            {
+                                'bg-secondary text-primary':
+                                    isCurrentOrParentUrl(item.href),
+                            },
                         ]"
                         as-child
                     >

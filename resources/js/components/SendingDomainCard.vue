@@ -53,10 +53,20 @@ async function copy(text: string) {
 </script>
 
 <template>
-    <article class="space-y-4 rounded-lg border p-4" data-test="domain-card">
+    <article
+        class="space-y-4 rounded-xl border bg-card p-5"
+        data-test="domain-card"
+    >
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-medium break-all">{{ domain.name }}</h3>
-            <Badge :variant="domain.verified ? 'default' : 'secondary'">
+            <Badge
+                class="border-transparent"
+                :class="
+                    domain.verified
+                        ? 'bg-success-soft text-success'
+                        : 'bg-warning-soft text-warning'
+                "
+            >
                 {{ domain.verified ? t('Verified') : t('Pending') }}
             </Badge>
         </div>

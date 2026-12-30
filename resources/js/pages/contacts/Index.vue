@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { Link, router } from '@inertiajs/vue3';
+import { Search, Upload, Users } from '@lucide/vue';
 import { computed, reactive, ref, watch } from 'vue';
 import ConfirmButton from '@/components/ConfirmButton.vue';
 import ContactsPage from '@/components/ContactsPage.vue';
+import EmptyState from '@/components/EmptyState.vue';
 import PageLinks from '@/components/PageLinks.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -136,6 +138,7 @@ const applyChange = () => {
             <template v-if="can.manage">
                 <Button variant="outline" as-child>
                     <Link :href="imports(currentTeam.slug)">
+                        <Upload />
                         {{ t('Import') }}
                     </Link>
                 </Button>
@@ -148,7 +151,8 @@ const applyChange = () => {
         </template>
 
         <form
-            class="grid gap-2 sm:grid-cols-2 lg:grid-cols-5"
+            v-if="total > 0 || filtered"
+            class="grid grid-cols-2 gap-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]"
             role="search"
             @submit.prevent="applyFilters"
         >
@@ -158,7 +162,7 @@ const applyChange = () => {
                 maxlength="100"
                 :aria-label="t('Search by email or name')"
                 :placeholder="t('Search by email or name')"
-                class="sm:col-span-2 lg:col-span-1"
+                class="col-span-2 lg:col-span-1"
             />
             <select
                 v-for="filter in [
@@ -207,25 +211,40 @@ const applyChange = () => {
             </select>
         </form>
 
-        <div
-            v-if="contacts.length === 0"
-            class="space-y-3 rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground"
+        <EmptyState
+            v-if="contacts.length === 0 && filtered"
+            :icon="Search"
+            :title="t('No contacts match these filters.')"
         >
-            <template v-if="filtered">
-                <p>{{ t('No contacts match these filters.') }}</p>
-                <Button variant="outline" @click="clearFilters">
-                    {{ t('Clear filters') }}
+            <Button variant="outline" @click="clearFilters">
+                {{ t('Clear filters') }}
+            </Button>
+        </EmptyState>
+        <EmptyState
+            v-else-if="contacts.length === 0"
+            :icon="Users"
+            :title="t('Bring your contacts')"
+            :description="t('Import a file from Excel, Brevo or Mailchimp.')"
+        >
+            <template v-if="can.manage">
+                <Button as-child>
+                    <Link :href="imports(currentTeam.slug)">
+                        <Upload />
+                        {{ t('Import contacts') }}
+                    </Link>
+                </Button>
+                <Button variant="outline" as-child>
+                    <Link :href="create(currentTeam.slug)">
+                        {{ t('Add one by hand') }}
+                    </Link>
                 </Button>
             </template>
-            <p v-else>
-                {{ t('No contacts yet. Import a file or add the first one.') }}
-            </p>
-        </div>
+        </EmptyState>
 
-        <div v-else class="overflow-x-auto rounded-lg border">
+        <div v-else class="overflow-x-auto rounded-xl border bg-card">
             <div
                 v-if="selected.length > 0"
-                class="flex flex-wrap items-center gap-2 border-b bg-muted/50 p-3 text-sm"
+                class="flex flex-wrap items-center gap-2 border-b bg-secondary p-3 text-sm"
             >
                 <span>
                     {{
@@ -280,7 +299,9 @@ const applyChange = () => {
                 />
             </div>
             <table class="w-full text-sm">
-                <thead class="border-b text-left text-muted-foreground">
+                <thead
+                    class="hidden border-b bg-muted text-left text-muted-foreground md:table-header-group"
+                >
                     <tr>
                         <th v-if="can.manage" class="w-8 p-3">
                             <input
@@ -301,6 +322,7 @@ const applyChange = () => {
                         v-for="contact in contacts"
                         :key="contact.id"
                         data-test="contact-row"
+                        class="grid grid-cols-[auto_1fr_auto] items-start hover:bg-muted/60 md:table-row"
                     >
                         <td v-if="can.manage" class="p-3">
                             <input
@@ -310,7 +332,7 @@ const applyChange = () => {
                                 :aria-label="contact.email"
                             />
                         </td>
-                        <td class="p-3">
+                        <td class="min-w-0 p-3 pb-0 break-all md:pb-3">
                             <Link
                                 :href="show([currentTeam.slug, contact.id])"
                                 class="font-medium underline-offset-4 hover:underline"
@@ -318,8 +340,12 @@ const applyChange = () => {
                                 {{ contact.email }}
                             </Link>
                         </td>
-                        <td class="p-3">{{ contact.name || '—' }}</td>
-                        <td class="p-3">
+                        <td
+                            class="col-start-2 row-start-2 px-3 pb-3 text-muted-foreground empty:hidden md:p-3 md:text-foreground"
+                        >
+                            {{ contact.name || '—' }}
+                        </td>
+                        <td class="hidden p-3 md:table-cell">
                             <span class="flex flex-wrap gap-1">
                                 <Badge
                                     v-for="tag in contact.tags"
@@ -332,14 +358,19 @@ const applyChange = () => {
                         </td>
                         <td class="p-3">
                             <Badge
-                                :variant="
-                                    contact.blocked ? 'secondary' : 'default'
+                                class="border-transparent"
+                                :class="
+                                    contact.blocked
+                                        ? 'bg-warning-soft text-warning'
+                                        : 'bg-success-soft text-success'
                                 "
                             >
                                 {{ contact.blocked ?? t('Active') }}
                             </Badge>
                         </td>
-                        <td class="p-3 whitespace-nowrap">
+                        <td
+                            class="hidden p-3 whitespace-nowrap text-muted-foreground md:table-cell"
+                        >
                             {{ formatDate(contact.date) }}
                         </td>
                     </tr>

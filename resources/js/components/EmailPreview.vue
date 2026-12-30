@@ -20,6 +20,7 @@ const props = defineProps<{
         subject?: string;
         preheader?: string;
     }>;
+    onlyTest?: boolean;
 }>();
 
 type Preview = {
@@ -66,6 +67,7 @@ async function send() {
 
 <template>
     <Button
+        v-if="!onlyTest"
         type="button"
         variant="outline"
         data-test="preview"
@@ -93,10 +95,10 @@ async function send() {
                 </DialogDescription>
             </DialogHeader>
             <template v-if="result">
-                <p v-if="result.clipped" class="text-sm text-amber-700">
+                <p v-if="result.clipped" class="text-sm text-warning">
                     {{ t('It is so long that Gmail will cut it. Shorten it.') }}
                 </p>
-                <p v-if="result.unknown.length" class="text-sm text-amber-700">
+                <p v-if="result.unknown.length" class="text-sm text-warning">
                     {{
                         t('These data do not exist and will be empty: :names', {
                             names: result.unknown.join(', '),

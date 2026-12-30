@@ -45,6 +45,7 @@
         </a>
         <nav>
             <a class="wide" href="{{ $home }}#features">{{ __('landing.nav.features') }}</a>
+            <a class="wide" href="{{ $home }}#prices">{{ __('landing.nav.prices') }}</a>
             <a class="wide" href="{{ $home }}#options">{{ __('landing.nav.options') }}</a>
             <a class="wide" href="{{ $home }}#questions">{{ __('landing.nav.questions') }}</a>
             @if ($locale === 'es')

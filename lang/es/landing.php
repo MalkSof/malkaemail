@@ -5,7 +5,7 @@ return [
     'title' => 'Malka Mail: email marketing para tiendas y pymes',
     'description' => 'Mandá campañas de correo desde tu propio dominio y mirá cuántos abrieron e hicieron clic. En español, de código abierto. Alternativa a Mailchimp y Brevo.',
 
-    'nav' => ['features' => 'Qué hace', 'options' => 'Cómo usarlo', 'questions' => 'Preguntas', 'login' => 'Entrar', 'skip' => 'Ir al contenido'],
+    'nav' => ['features' => 'Qué hace', 'prices' => 'Precios', 'options' => 'Cómo usarlo', 'questions' => 'Preguntas', 'login' => 'Entrar', 'skip' => 'Ir al contenido'],
 
     'hero' => [
         'title' => 'El correo de tu tienda, bien mandado',
@@ -13,6 +13,7 @@ return [
         'request' => 'Pedir acceso',
         'register' => 'Crear una cuenta',
         'self_host' => 'Instalarlo en mi servidor',
+        'price' => 'Desde US$ :price por mes. Gratis hasta :contacts contactos.',
     ],
 
     // The sample email of the drawing.
@@ -54,6 +55,17 @@ return [
         ],
     ],
 
+    'prices' => [
+        'title' => 'Pagás menos de la mitad que en Mailchimp',
+        'text' => 'Elegís según cuántos contactos tenés. Todos los planes traen todas las funciones.',
+        'contacts' => 'Contactos',
+        'emails' => 'Correos por mes',
+        'up_to' => 'Hasta',
+        'free' => 'Gratis',
+        'terms' => 'Precios por mes, en dólares y sin impuestos. ¿Tenés más contactos? Escribinos y te pasamos un precio.',
+        'source' => 'Mailchimp: precio de lista de su plan Essentials para los mismos contactos y correos, al :date. Ese día ofrecía 50% de descuento el primer año, y aun así costaba más. Fuente:',
+    ],
+
     'options' => [
         'title' => 'Dos maneras de usarlo',
         'hosted' => [
@@ -70,7 +82,7 @@ return [
     'questions' => [
         'title' => 'Preguntas frecuentes',
         'items' => [
-            ['¿Cuánto cuesta?', 'En tu propio servidor no pagás licencia: solo el servidor y lo que cobre tu proveedor de envíos. Para nuestra plataforma todavía no publicamos precios. Pedí acceso y te contamos las condiciones antes de empezar.'],
+            ['¿Cuánto cuesta?', 'En tu propio servidor no pagás licencia: solo el servidor y lo que cobre tu proveedor de envíos. En nuestra plataforma es gratis hasta 100 contactos y 300 correos por mes. Después pagás según tus contactos, desde US$ 6 por mes.'],
             ['¿Puedo traer mis contactos de Mailchimp o Brevo?', 'Sí. Exportalos desde ahí en un archivo CSV e importalos en Malka Mail. Elegís qué columna va en cada campo.'],
             ['¿Se conecta con Tiendanube, Shopify o WooCommerce?', 'Todavía no de forma automática. Por ahora se pasan los clientes con un archivo CSV.'],
             ['¿Tiene automatizaciones, SMS o WhatsApp?', 'No. Hoy hace campañas de correo. Si necesitás carritos abandonados o secuencias automáticas, todavía no es para vos.'],

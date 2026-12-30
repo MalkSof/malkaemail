@@ -163,11 +163,15 @@ class CampaignController extends Controller
 
     private function editor(Request $request, Team $team, Campaign $campaign, CampaignControl $control): Response
     {
+        $missing = $control->problem($campaign);
+        $problem = $campaign->problem ?? $missing;
+
         return Inertia::render('campaigns/Edit', [
             'campaign' => [
                 ...$campaign->only('id', 'name', 'subject', 'preheader', 'from_name', 'from_email', 'reply_to', 'audience_type', 'audience_id', 'mjml'),
-                'problemLabel' => ($campaign->problem ?? $control->problem($campaign))?->label(),
-                'ready' => $control->problem($campaign) === null,
+                'problem' => $problem,
+                'problemLabel' => $problem?->label(),
+                'ready' => $missing === null,
             ],
             'variables' => Personalizer::variables(),
             'domains' => SendingDomain::whereNotNull('verified_at')->orderBy('name')->pluck('name'),

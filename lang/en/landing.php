@@ -5,7 +5,7 @@ return [
     'title' => 'Malka Mail: open source email marketing for shops',
     'description' => 'Send email campaigns from your own domain and see how many opened and clicked. Open source, in Spanish and English. An alternative to Mailchimp and Brevo.',
 
-    'nav' => ['features' => 'What it does', 'options' => 'How to use it', 'questions' => 'Questions', 'login' => 'Log in', 'skip' => 'Skip to content'],
+    'nav' => ['features' => 'What it does', 'prices' => 'Prices', 'options' => 'How to use it', 'questions' => 'Questions', 'login' => 'Log in', 'skip' => 'Skip to content'],
 
     'hero' => [
         'title' => 'Your shop’s email, properly sent',
@@ -13,6 +13,7 @@ return [
         'request' => 'Request access',
         'register' => 'Create an account',
         'self_host' => 'Install it on my server',
+        'price' => 'From US$ :price a month. Free up to :contacts contacts.',
     ],
 
     // The sample email of the drawing.
@@ -54,6 +55,17 @@ return [
         ],
     ],
 
+    'prices' => [
+        'title' => 'Pay less than half of what Mailchimp costs',
+        'text' => 'Choose by how many contacts you have. Every plan has every feature.',
+        'contacts' => 'Contacts',
+        'emails' => 'Emails a month',
+        'up_to' => 'Up to',
+        'free' => 'Free',
+        'terms' => 'Prices a month, in US dollars, without taxes. Do you have more contacts? Write to us for a price.',
+        'source' => 'Mailchimp: regular price of its Essentials plan for the same contacts and emails, on :date. That day it offered 50% off the first year, and it still cost more. Source:',
+    ],
+
     'options' => [
         'title' => 'Two ways to use it',
         'hosted' => [
@@ -70,7 +82,7 @@ return [
     'questions' => [
         'title' => 'Frequently asked questions',
         'items' => [
-            ['How much does it cost?', 'On your own server there is no license fee: you only pay for the server and what your sending provider charges. We have not published prices for our platform yet. Request access and we will tell you the terms before you start.'],
+            ['How much does it cost?', 'On your own server there is no license fee: you only pay for the server and what your sending provider charges. On our platform it is free up to 100 contacts and 300 emails a month. After that you pay by contacts, from US$ 6 a month.'],
             ['Can I bring my contacts from Mailchimp or Brevo?', 'Yes. Export them from there to a CSV file and import it into Malka Mail. You choose which column goes in each field.'],
             ['Does it connect to Tiendanube, Shopify or WooCommerce?', 'Not automatically yet. For now you move your customers with a CSV file.'],
             ['Does it have automations, SMS or WhatsApp?', 'No. Today it sends email campaigns. If you need abandoned carts or automatic sequences, it is not for you yet.'],

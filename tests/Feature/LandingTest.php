@@ -38,6 +38,20 @@ it('has the same texts in every language', function () {
     expect($keys('es'))->toBe($keys('en'));
 });
 
+it('costs less than half of Mailchimp, also in the text of the answers', function () {
+    [$free, $first] = config('malka.prices');
+
+    foreach (array_slice(config('malka.prices'), 1) as $plan) {
+        expect($plan['price'] * 2)->toBeLessThan($plan['mailchimp']);
+    }
+    foreach (['es', 'en'] as $locale) {
+        expect(trans('landing.questions.items', locale: $locale)[0][1])
+            ->toContain((string) $free['contacts'], (string) $free['emails'], 'US$ '.$first['price']);
+    }
+    $this->get('/')->assertSee('US$ 26,50')->assertSee('30 de diciembre de 2026');
+    $this->get('/en')->assertSee('US$ 26.50')->assertSee('December 30, 2026');
+});
+
 it('tells search engines what to read', function () {
     $this->get('/robots.txt')->assertOk()->assertSee(route('sitemap'));
     $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=utf-8')->assertSee(route('home.en'));

@@ -30,6 +30,8 @@
             'publisher' => ['@id' => $home.'#organization'],
         ],
     ];
+    $prices = config('malka.prices');
+    $number = fn (int|float $value): string => number_format($value, is_float($value) ? 2 : 0, $locale === 'es' ? ',' : '.', $locale === 'es' ? '.' : ',');
     $mainAction = $takesRequests ? ['#access', __('landing.hero.request')] : ($canRegister ? [route('register'), __('landing.hero.register')] : null);
 @endphp
 <x-landing :title="__('landing.title')" :description="__('landing.description')" :$url :$urls :$locale :$structuredData>
@@ -43,6 +45,7 @@
                     @endif
                     <a class="button quiet" href="{{ $sourceUrl }}">{{ __('landing.hero.self_host') }}</a>
                 </p>
+                <p class="note"><a href="#prices">{{ __('landing.hero.price', ['price' => $prices[1]['price'], 'contacts' => $prices[0]['contacts']]) }}</a></p>
             </div>
 
             <div class="letter" role="img" aria-label="{{ __('landing.sample.label') }}">
@@ -92,6 +95,33 @@
                     @endforeach
                 </dl>
             </div>
+        </section>
+
+        <section id="prices" class="wrap">
+            <h2>{{ __('landing.prices.title') }}</h2>
+            <p class="lead">{{ __('landing.prices.text') }}</p>
+            <table class="prices">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('landing.prices.contacts') }}</th>
+                        <th scope="col">{{ __('landing.prices.emails') }}</th>
+                        <th scope="col">Malka Mail</th>
+                        <th scope="col">Mailchimp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($prices as $plan)
+                        <tr>
+                            <th scope="row"><small>{{ __('landing.prices.up_to') }}</small> {{ $number($plan['contacts']) }}</th>
+                            <td>{{ $number($plan['emails']) }}</td>
+                            <td><b>{{ $plan['price'] ? 'US$ '.$number($plan['price']) : __('landing.prices.free') }}</b></td>
+                            <td>{{ $plan['mailchimp'] ? 'US$ '.$number($plan['mailchimp']) : __('landing.prices.free') }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            <p class="note">{{ __('landing.prices.terms') }}</p>
+            <p class="note">{{ __('landing.prices.source', ['date' => \Illuminate\Support\Carbon::parse(config('malka.prices_checked_at'))->locale($locale)->isoFormat('LL')]) }} <a href="https://mailchimp.com/pricing/marketing/" rel="nofollow noopener">mailchimp.com</a></p>
         </section>
 
         <section id="options" class="wrap">

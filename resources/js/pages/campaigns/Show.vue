@@ -72,37 +72,33 @@ watch(
 
 const done = computed(() => props.campaign.recipients - props.counts.pending);
 
-type Metric = {
-    key: keyof CampaignCounts;
-    label: string;
-    percent: boolean;
-};
+type Metric = { key: keyof CampaignCounts; label: string };
 
-const metrics = computed<Metric[]>(() => [
-    { key: 'sent', label: t('Sent emails'), percent: false },
+// From everybody to those who did what the email asked for.
+const funnel = computed<Metric[]>(() => [
+    { key: 'sent', label: t('Sent emails') },
     ...(props.reportsBounces || props.counts.delivered > 0
-        ? [
-              {
-                  key: 'delivered' as const,
-                  label: t('Delivered'),
-                  percent: true,
-              },
-          ]
+        ? [{ key: 'delivered' as const, label: t('Delivered') }]
         : []),
-    { key: 'opened', label: t('Opened'), percent: true },
-    { key: 'clicked', label: t('Clicked'), percent: true },
-    { key: 'unsubscribed', label: t('Unsubscribed'), percent: true },
+    { key: 'opened', label: t('Opened') },
+    { key: 'clicked', label: t('Clicked') },
+]);
+
+const losses = computed<Metric[]>(() => [
+    { key: 'unsubscribed', label: t('Unsubscribed') },
     ...(props.reportsBounces || props.counts.bounced > 0
         ? [
-              { key: 'bounced' as const, label: t('Bounced'), percent: true },
-              {
-                  key: 'complained' as const,
-                  label: t('Marked as spam'),
-                  percent: true,
-              },
+              { key: 'bounced' as const, label: t('Bounced') },
+              { key: 'complained' as const, label: t('Marked as spam') },
           ]
         : []),
 ]);
+
+const share = (part: number, total: number) =>
+    `${total ? Math.min(100, (part / total) * 100) : 0}%`;
+const mostClicks = computed(() =>
+    Math.max(1, ...props.links.map(({ clicks }) => clicks)),
+);
 
 const incidents = computed(() =>
     [
@@ -123,11 +119,11 @@ const peopleUrl = (filter: string) =>
 <template>
     <Head :title="campaign.name" />
 
-    <div class="w-full max-w-5xl space-y-6 p-4">
+    <div class="mx-auto w-full max-w-5xl space-y-8 px-4 py-6 md:px-8">
         <header class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0 space-y-1">
                 <h1
-                    class="flex flex-wrap items-center gap-2 text-xl font-semibold"
+                    class="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight"
                 >
                     {{ campaign.name }}
                     <CampaignStatusBadge :campaign="campaign" />
@@ -266,34 +262,80 @@ const peopleUrl = (filter: string) =>
         </Alert>
 
         <template v-if="campaign.startedAt">
-            <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <li v-for="metric in metrics" :key="metric.key">
-                    <Link
-                        :href="peopleUrl(metric.key)"
-                        preserve-scroll
-                        class="block rounded-lg border p-4 hover:bg-muted/50"
-                        :class="{
-                            'border-foreground': filter === metric.key,
-                        }"
-                    >
-                        <span class="text-sm text-muted-foreground">
-                            {{ metric.label }}
-                        </span>
-                        <span
-                            class="block text-2xl font-semibold tabular-nums"
-                            :data-test="`count-${metric.key}`"
+            <section class="space-y-3">
+                <h2 class="text-lg font-semibold">{{ t('Results') }}</h2>
+                <ul class="divide-y overflow-hidden rounded-xl border bg-card">
+                    <li v-for="metric in funnel" :key="metric.key">
+                        <Link
+                            :href="peopleUrl(metric.key)"
+                            preserve-scroll
+                            :title="t('See who')"
+                            class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-5 py-4 hover:bg-muted sm:grid-cols-[8rem_1fr_9rem]"
+                            :class="{ 'bg-secondary': filter === metric.key }"
                         >
-                            {{ formatNumber(counts[metric.key]) }}
-                        </span>
-                        <span
-                            v-if="metric.percent"
-                            class="text-sm text-muted-foreground"
+                            <span class="text-sm font-medium">
+                                {{ metric.label }}
+                            </span>
+                            <span
+                                class="order-last col-span-2 h-3 overflow-hidden rounded-r bg-secondary sm:order-none sm:col-span-1"
+                                aria-hidden="true"
+                            >
+                                <span
+                                    class="block h-full rounded-r bg-primary"
+                                    :style="{
+                                        width: share(
+                                            counts[metric.key],
+                                            counts.sent,
+                                        ),
+                                    }"
+                                />
+                            </span>
+                            <span
+                                class="flex items-baseline justify-end gap-2 tabular-nums"
+                            >
+                                <span
+                                    class="text-sm text-muted-foreground"
+                                    :data-test="`count-${metric.key}`"
+                                >
+                                    {{ formatNumber(counts[metric.key]) }}
+                                </span>
+                                <span
+                                    v-if="metric.key !== 'sent'"
+                                    class="min-w-16 text-right text-xl font-semibold"
+                                >
+                                    {{
+                                        formatPercent(
+                                            counts[metric.key],
+                                            counts.sent,
+                                        )
+                                    }}
+                                </span>
+                            </span>
+                        </Link>
+                    </li>
+                </ul>
+                <ul class="flex flex-wrap gap-2 text-sm">
+                    <li v-for="metric in losses" :key="metric.key">
+                        <Link
+                            :href="peopleUrl(metric.key)"
+                            preserve-scroll
+                            :title="t('See who')"
+                            class="flex gap-2 rounded-full border bg-card px-4 py-1.5 hover:bg-muted"
+                            :class="{ 'bg-secondary': filter === metric.key }"
                         >
-                            {{ formatPercent(counts[metric.key], counts.sent) }}
-                        </span>
-                    </Link>
-                </li>
-            </ul>
+                            <span class="text-muted-foreground">
+                                {{ metric.label }}
+                            </span>
+                            <span
+                                class="font-semibold tabular-nums"
+                                :data-test="`count-${metric.key}`"
+                            >
+                                {{ formatNumber(counts[metric.key]) }}
+                            </span>
+                        </Link>
+                    </li>
+                </ul>
+            </section>
             <p class="text-sm text-muted-foreground">
                 {{
                     t(
@@ -325,9 +367,9 @@ const peopleUrl = (filter: string) =>
 
         <section v-if="people" class="space-y-3">
             <div class="flex items-center justify-between">
-                <h2 class="font-medium">
+                <h2 class="text-lg font-semibold">
                     {{
-                        [...metrics, ...incidents].find(
+                        [...funnel, ...losses, ...incidents].find(
                             ({ key }) => key === filter,
                         )?.label
                     }}
@@ -344,7 +386,7 @@ const peopleUrl = (filter: string) =>
             >
                 {{ t('Nobody for now.') }}
             </p>
-            <ul v-else class="divide-y rounded-lg border text-sm">
+            <ul v-else class="divide-y rounded-xl border bg-card text-sm">
                 <li
                     v-for="person in people.data"
                     :key="person.id"
@@ -372,14 +414,17 @@ const peopleUrl = (filter: string) =>
         </section>
 
         <section v-if="links.length" class="space-y-3">
-            <h2 class="font-medium">{{ t('Links') }}</h2>
-            <ul class="divide-y rounded-lg border text-sm">
+            <h2 class="text-lg font-semibold">{{ t('Links') }}</h2>
+            <ul class="divide-y rounded-xl border bg-card text-sm">
                 <li
                     v-for="link in links"
                     :key="link.url"
-                    class="flex justify-between gap-3 p-3"
+                    class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 px-5 py-4"
                 >
-                    <span class="min-w-0 truncate" :title="link.url">
+                    <span
+                        class="min-w-0 truncate font-medium"
+                        :title="link.url"
+                    >
                         {{ link.url }}
                     </span>
                     <span class="whitespace-nowrap tabular-nums">
@@ -388,6 +433,15 @@ const peopleUrl = (filter: string) =>
                                 count: formatNumber(link.clicks),
                             })
                         }}
+                    </span>
+                    <span
+                        class="col-span-2 h-2 overflow-hidden rounded-r bg-secondary"
+                        aria-hidden="true"
+                    >
+                        <span
+                            class="block h-full rounded-r bg-primary"
+                            :style="{ width: share(link.clicks, mostClicks) }"
+                        />
                     </span>
                 </li>
             </ul>

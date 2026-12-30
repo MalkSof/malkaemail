@@ -199,8 +199,10 @@ defineExpose({ getMjml });
 </script>
 
 <template>
-    <div class="flex min-h-0 flex-1 overflow-hidden rounded-lg border">
-        <div class="flex min-w-0 flex-1 flex-col">
+    <div
+        class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-card md:flex-row"
+    >
+        <div class="flex min-h-0 min-w-0 flex-1 flex-col">
             <div class="flex items-center gap-1 border-b p-1">
                 <Button
                     type="button"
@@ -246,7 +248,11 @@ defineExpose({ getMjml });
                     <Smartphone />
                 </Button>
             </div>
-            <p v-if="uploadError" role="alert" class="p-2 text-sm text-red-600">
+            <p
+                v-if="uploadError"
+                role="alert"
+                class="p-2 text-sm text-destructive-foreground"
+            >
                 {{ uploadError }}
             </p>
             <div class="email-editor min-h-0 flex-1">
@@ -254,7 +260,7 @@ defineExpose({ getMjml });
             </div>
         </div>
         <aside
-            class="email-editor flex w-72 shrink-0 flex-col overflow-y-auto border-l"
+            class="email-editor flex h-64 shrink-0 flex-col overflow-y-auto border-t md:h-auto md:w-72 md:border-t-0 md:border-l"
         >
             <div class="flex border-b text-sm" role="tablist">
                 <button
@@ -266,7 +272,7 @@ defineExpose({ getMjml });
                     type="button"
                     role="tab"
                     :aria-selected="tab === item.key"
-                    class="flex-1 p-2 font-medium text-muted-foreground aria-selected:border-b-2 aria-selected:border-foreground aria-selected:text-foreground"
+                    class="flex-1 p-2 font-medium text-muted-foreground aria-selected:border-b-2 aria-selected:border-primary aria-selected:text-foreground"
                     @click="tab = item.key"
                 >
                     {{ item.label }}
@@ -285,8 +291,8 @@ defineExpose({ getMjml });
 .email-editor {
     --gjs-primary-color: var(--background);
     --gjs-secondary-color: var(--foreground);
-    --gjs-tertiary-color: #2563eb;
-    --gjs-quaternary-color: #2563eb;
+    --gjs-tertiary-color: #1f45b8;
+    --gjs-quaternary-color: #1f45b8;
     --gjs-main-font: inherit;
     --gjs-font-size: 0.8rem;
     --gjs-canvas-top: 0;
