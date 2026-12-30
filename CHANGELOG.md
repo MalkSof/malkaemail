@@ -3,6 +3,12 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [0.3.1] - 2026-12-30
+
+### Changed
+
+- New look of the public page, with a price chooser
+
 ## [0.3.0] - 2026-12-30
 
 ### Added

@@ -1,4 +1,4 @@
-@props(['title', 'description', 'url', 'locale', 'structuredData', 'urls' => [], 'type' => 'website'])
+@props(['title', 'description', 'url', 'locale', 'structuredData', 'urls' => [], 'type' => 'website', 'cover' => false])
 @php($home = \App\Http\Controllers\LandingController::url($locale))
 <!DOCTYPE html>
 <html lang="{{ $locale }}">
@@ -29,18 +29,18 @@
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/landing/icon-180.png">
-    <meta name="theme-color" content="#e9eff9">
+    <meta name="theme-color" content="{{ $cover ? '#1f45b8' : '#e9eff9' }}">
 
     @fonts
     @vite('resources/css/landing.css')
     <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $structuredData], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR) !!}</script>
 </head>
-<body>
+<body @class(['cover' => $cover])>
     <a class="skip" href="#content">{{ __('landing.nav.skip') }}</a>
 
     <header class="top wrap">
         <a class="brand" href="{{ $home }}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><path fill="#fff" d="M4 18V7.500l8 5.800 8-5.800V18h-3.500v-4.300L12 17l-4.500-3.300V18Z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="back" width="24" height="24" rx="5"/><path class="mark" d="M4 18V7.500l8 5.800 8-5.800V18h-3.500v-4.300L12 17l-4.500-3.300V18Z"/></svg>
             Malka Mail
         </a>
         <nav>

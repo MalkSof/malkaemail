@@ -42,6 +42,9 @@ return [
         'contacts' => [
             'title' => 'Write to the right people',
             'text' => 'Import your contacts from a CSV and organize them with lists, tags and your own fields. Then build segments, such as “customers from Rosario who joined this month”.',
+            // The drawing of a segment: name, city and whether it is chosen.
+            'segment' => 'Customers from Rosario',
+            'people' => [['Lucía Paz', 'Rosario', true], ['Martín Gil', 'Salta', false], ['Ana Ruiz', 'Rosario', true], ['Joaquín Sosa', 'Rosario', true]],
         ],
     ],
 
@@ -58,6 +61,10 @@ return [
     'prices' => [
         'title' => 'Pay less than half of what Mailchimp costs',
         'text' => 'Choose by how many contacts you have. Every plan has every feature.',
+        'question' => 'How many contacts do you have?',
+        'month' => 'a month',
+        'includes' => 'Up to :contacts contacts and :emails emails a month.',
+        'versus' => 'On Mailchimp: US$ :price a month',
         'contacts' => 'Contacts',
         'emails' => 'Emails a month',
         'up_to' => 'Up to',

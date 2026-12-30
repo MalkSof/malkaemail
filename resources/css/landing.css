@@ -172,6 +172,74 @@ body::before {
     width: 2rem;
 }
 
+.brand .back {
+    fill: var(--blue);
+}
+
+.brand .mark {
+    fill: #fff;
+}
+
+/* The main page starts on solid blue; the guides, on pale paper. */
+.cover::before {
+    content: none;
+}
+
+.cover .top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    color: #fff;
+}
+
+.cover .brand .back {
+    fill: #fff;
+}
+
+.cover .brand .mark {
+    fill: var(--blue);
+}
+
+.band {
+    background: var(--blue);
+    color: #fff;
+}
+
+.band :is(.lead, .from-price) {
+    color: #dbe4fb;
+}
+
+.band .button {
+    border-color: #fff;
+    background: #fff;
+    color: var(--blue);
+}
+
+.band .button:hover {
+    border-color: var(--sky);
+    background: var(--sky);
+}
+
+.band .button.quiet {
+    border-color: rgb(255 255 255 / 0.55);
+    background: transparent;
+    color: #fff;
+}
+
+.band .button.quiet:hover {
+    background: rgb(255 255 255 / 0.12);
+}
+
+.band :focus-visible,
+.cover .top :focus-visible,
+.care :focus-visible {
+    outline-color: #fff;
+}
+
+.from-price {
+    margin-top: 1.25rem;
+}
+
 .top nav {
     display: flex;
     align-items: center;
@@ -201,7 +269,7 @@ footer a:hover {
     display: grid;
     gap: 3rem;
     align-items: center;
-    padding-block: 2.5rem 5rem;
+    padding-block: 7rem 0;
 }
 
 .lead {
@@ -221,7 +289,7 @@ footer a:hover {
 .letter {
     position: relative;
     width: min(100%, 31rem);
-    margin-inline: auto;
+    margin: 0 auto -3rem;
 }
 
 .sheet {
@@ -309,10 +377,13 @@ footer a:hover {
     width: 28%;
 }
 
-.stamp {
+.front .stamp {
     position: absolute;
     top: 1.1rem;
     right: 1.2rem;
+}
+
+.stamp {
     display: grid;
     place-items: center;
     width: 4.5rem;
@@ -351,34 +422,108 @@ footer a:hover {
 }
 
 /* What it does */
-#features,
+#features {
+    padding-block: 7rem 4rem;
+}
+
 #options,
 .questions,
 #access {
     padding-block: 4rem;
 }
 
-.feature {
+.features {
     display: grid;
-    gap: 1.5rem;
-    align-items: center;
-    padding-top: 2.5rem;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-radius: 1.25rem;
+    background: var(--sky);
+    overflow: hidden;
+}
+
+.feature.report {
+    background: #fbeaec;
+}
+
+.feature.contacts {
+    background: #f1f3f7;
 }
 
 .feature p {
     margin-top: 0.75rem;
 }
 
-.feature.text {
-    gap: 0.25rem;
-}
-
 .feature img {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid var(--line);
     border-radius: 0.6rem;
+    box-shadow: 0 18px 40px -22px rgb(23 33 58 / 0.5);
+}
+
+.report img,
+.people {
+    margin-top: auto;
+}
+
+/* The drawing of a segment */
+.people {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.people p {
+    justify-self: start;
+    margin-bottom: 0.25rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2rem;
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.people div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.6rem;
+    color: var(--soft);
+}
+
+.people .chosen {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgb(23 33 58 / 0.14);
+}
+
+.people b {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--line);
+    font-weight: 600;
+}
+
+.people .chosen b {
+    background: var(--blue);
+    color: #fff;
+}
+
+.people i {
+    margin-left: auto;
+    font-size: 0.9375rem;
+    font-style: normal;
 }
 
 .care {
@@ -393,8 +538,24 @@ footer a:hover {
 
 .care dl {
     display: grid;
-    gap: 2rem 4rem;
+    gap: 2.5rem 2rem;
     margin-top: 2.5rem;
+}
+
+.care .stamp {
+    width: 5.5rem;
+    height: 6.6rem;
+    margin-bottom: 1.25rem;
+    border-color: var(--ink);
+    outline: 0;
+}
+
+.care dl > :nth-child(even) .stamp {
+    background: var(--red);
+}
+
+.care .stamp svg {
+    width: 2.9rem;
 }
 
 .care dt {
@@ -415,8 +576,14 @@ footer a:hover {
 }
 
 .options > div {
-    padding-top: 1.5rem;
-    border-top: 2px solid var(--ink);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+}
+
+.options > div:first-child {
+    border-color: transparent;
+    background: var(--sky);
 }
 
 .options p {
@@ -466,7 +633,106 @@ details p {
     padding-bottom: 1.35rem;
 }
 
-/* Prices */
+/* Prices. The chosen amount is shown with CSS alone. */
+.chooser {
+    margin-block: 2.5rem 3rem;
+    border: 10px solid;
+    border-image: var(--stripes) 10;
+    background: var(--paper);
+}
+
+.chooser fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-content: center;
+    margin: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 0;
+    background: var(--sky);
+}
+
+.chooser legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+}
+
+.chooser label {
+    position: relative;
+    padding: 0.6rem 1.1rem;
+    border: 1.5px solid #7f8ca6;
+    border-radius: 2rem;
+    background: var(--paper);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.chooser label:hover {
+    border-color: var(--blue);
+}
+
+.chooser label:has(:checked) {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.chooser label:has(:focus-visible) {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.chooser input {
+    position: absolute;
+    opacity: 0;
+}
+
+.chosen-prices {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.chosen-prices > div {
+    display: none;
+    min-height: 11.5rem;
+}
+
+.chooser:has(label:nth-of-type(1) :checked) .chosen-prices > div:nth-child(1),
+.chooser:has(label:nth-of-type(2) :checked) .chosen-prices > div:nth-child(2),
+.chooser:has(label:nth-of-type(3) :checked) .chosen-prices > div:nth-child(3),
+.chooser:has(label:nth-of-type(4) :checked) .chosen-prices > div:nth-child(4),
+.chooser:has(label:nth-of-type(5) :checked) .chosen-prices > div:nth-child(5),
+.chooser:has(label:nth-of-type(6) :checked) .chosen-prices > div:nth-child(6),
+.chooser:has(label:nth-of-type(7) :checked) .chosen-prices > div:nth-child(7) {
+    display: block;
+}
+
+.price {
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+    font-size: clamp(3.25rem, 2.5rem + 3vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.price small {
+    font-size: 1.1875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.versus {
+    margin-top: 0.35rem;
+    color: var(--red);
+    font-weight: 600;
+}
+
 #prices {
     padding-block: 4rem 1rem;
 }
@@ -621,36 +887,68 @@ footer a {
     }
 
     .options {
-        gap: 4rem;
+        gap: 1.25rem;
+    }
+
+    .chooser,
+    .features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feature.editor {
+        grid-column: 1 / -1;
     }
 }
 
 @media (min-width: 60rem) {
     .hero {
         grid-template-columns: 1.1fr 1fr;
-        padding-block: 3.5rem 6rem;
+        padding-block: 8rem 0;
     }
 
-    .feature {
-        grid-template-columns: 1fr 2fr;
-        gap: 4rem;
+    .hero > div:first-child {
+        padding-bottom: 6rem;
     }
 
-    .feature.text {
-        gap: 4rem;
-        align-items: baseline;
+    .letter {
+        margin-bottom: -4rem;
+        align-self: end;
     }
 
-    .feature.text p {
-        margin: 0;
+    .care dl {
+        grid-template-columns: repeat(4, 1fr);
     }
 
-    #features,
+    .feature.editor {
+        display: grid;
+        grid-template-columns: 1fr 1.9fr;
+        gap: 3.5rem;
+        align-items: center;
+        padding-block: 0;
+    }
+
+    /* The picture runs off the edge of the paper. */
+    .editor img {
+        width: calc(100% + 5rem);
+        max-width: none;
+        margin-block: 2.75rem -2.75rem;
+        border-radius: 0.6rem 0 0;
+    }
+
+    #features {
+        padding-block: 9rem 6rem;
+    }
+
+    #prices {
+        padding-block: 6rem 0;
+    }
+
     #options,
     .questions,
     #access,
     .care {
-        padding-block: 5.5rem;
+        padding-block: 5rem;
     }
 
     .questions {
@@ -688,6 +986,15 @@ footer a {
 
 .guides p {
     margin-top: 0.35rem;
+}
+
+.guides a {
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 2px;
+}
+
+.guides a:hover {
+    text-decoration-color: var(--red);
 }
 
 @media (min-width: 48rem) {

@@ -42,6 +42,9 @@ return [
         'contacts' => [
             'title' => 'Le escribís a quien corresponde',
             'text' => 'Importá tus contactos desde un CSV y ordenalos con listas, etiquetas y campos propios. Después armás segmentos, como "clientes de Rosario que se sumaron este mes".',
+            // The drawing of a segment: name, city and whether it is chosen.
+            'segment' => 'Clientes de Rosario',
+            'people' => [['Lucía Paz', 'Rosario', true], ['Martín Gil', 'Salta', false], ['Ana Ruiz', 'Rosario', true], ['Joaquín Sosa', 'Rosario', true]],
         ],
     ],
 
@@ -58,6 +61,10 @@ return [
     'prices' => [
         'title' => 'Pagás menos de la mitad que en Mailchimp',
         'text' => 'Elegís según cuántos contactos tenés. Todos los planes traen todas las funciones.',
+        'question' => '¿Cuántos contactos tenés?',
+        'month' => 'por mes',
+        'includes' => 'Hasta :contacts contactos y :emails correos por mes.',
+        'versus' => 'En Mailchimp: US$ :price por mes',
         'contacts' => 'Contactos',
         'emails' => 'Correos por mes',
         'up_to' => 'Hasta',
